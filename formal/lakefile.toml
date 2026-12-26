@@ -1,0 +1,406 @@
+name = "TripleShell"
+version = "1.0.0"
+defaultTargets = ["Sharp72"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "PackingBase"
+
+[[lean_lib]]
+name = "PackingM"
+
+[[lean_lib]]
+name = "CohnElkies"
+
+[[lean_lib]]
+name = "CohnElkiesForMathlib"
+
+[[lean_lib]]
+name = "Scale"
+
+[[lean_lib]]
+name = "Boundary"
+
+[[lean_lib]]
+name = "Faces"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Entries"
+
+[[lean_lib]]
+name = "TripleShell"
+
+
+[[lean_lib]]
+name = "AllEuler"
+
+[[lean_lib]]
+name = "AllRays"
+
+[[lean_lib]]
+name = "AngleData"
+
+[[lean_lib]]
+name = "Angles72"
+
+[[lean_lib]]
+name = "Assembly"
+
+[[lean_lib]]
+name = "Blocks"
+
+[[lean_lib]]
+name = "Bound72"
+
+[[lean_lib]]
+name = "Charges72"
+
+[[lean_lib]]
+name = "Combine72"
+
+[[lean_lib]]
+name = "Comparison72"
+
+[[lean_lib]]
+name = "Cover000"
+
+[[lean_lib]]
+name = "Cover001"
+
+[[lean_lib]]
+name = "Cover002"
+
+[[lean_lib]]
+name = "Cover011"
+
+[[lean_lib]]
+name = "Cover012"
+
+[[lean_lib]]
+name = "Cover022"
+
+[[lean_lib]]
+name = "Denominator"
+
+[[lean_lib]]
+name = "Density72"
+
+[[lean_lib]]
+name = "Endpoint72"
+
+[[lean_lib]]
+name = "Euler01"
+
+[[lean_lib]]
+name = "Euler02"
+
+[[lean_lib]]
+name = "Euler03"
+
+[[lean_lib]]
+name = "Euler04"
+
+[[lean_lib]]
+name = "Euler05"
+
+[[lean_lib]]
+name = "Euler06"
+
+[[lean_lib]]
+name = "Euler07"
+
+[[lean_lib]]
+name = "Euler08"
+
+[[lean_lib]]
+name = "Euler09"
+
+[[lean_lib]]
+name = "Euler10"
+
+[[lean_lib]]
+name = "Euler11"
+
+[[lean_lib]]
+name = "Euler12"
+
+[[lean_lib]]
+name = "Euler13"
+
+[[lean_lib]]
+name = "Euler14"
+
+[[lean_lib]]
+name = "Euler15"
+
+[[lean_lib]]
+name = "Euler16"
+
+[[lean_lib]]
+name = "ExpBound"
+
+[[lean_lib]]
+name = "Expansion72"
+
+[[lean_lib]]
+name = "F000P0B0000"
+
+[[lean_lib]]
+name = "F000P0B0001"
+
+[[lean_lib]]
+name = "F000P0B001"
+
+[[lean_lib]]
+name = "F000P0B01"
+
+[[lean_lib]]
+name = "F000P0B1"
+
+[[lean_lib]]
+name = "F001P0"
+
+[[lean_lib]]
+name = "F001P2"
+
+[[lean_lib]]
+name = "F002P0"
+
+[[lean_lib]]
+name = "F002P2"
+
+[[lean_lib]]
+name = "F011P0B0"
+
+[[lean_lib]]
+name = "F011P0B1"
+
+[[lean_lib]]
+name = "F011P0D"
+
+[[lean_lib]]
+name = "F011P1"
+
+[[lean_lib]]
+name = "F011P1D"
+
+[[lean_lib]]
+name = "F012P0"
+
+[[lean_lib]]
+name = "F012P0D"
+
+[[lean_lib]]
+name = "F012P1"
+
+[[lean_lib]]
+name = "F012P1D"
+
+[[lean_lib]]
+name = "F012P2"
+
+[[lean_lib]]
+name = "F012P2D"
+
+[[lean_lib]]
+name = "F022P0"
+
+[[lean_lib]]
+name = "F022P0D"
+
+[[lean_lib]]
+name = "F022P1"
+
+[[lean_lib]]
+name = "F022P1D"
+
+[[lean_lib]]
+name = "FaceCode"
+
+[[lean_lib]]
+name = "FaceTransfer"
+
+[[lean_lib]]
+name = "GenericRays"
+
+[[lean_lib]]
+name = "Geometry72"
+
+[[lean_lib]]
+name = "GridForm"
+
+[[lean_lib]]
+name = "GridOrder"
+
+[[lean_lib]]
+name = "GridRing"
+
+[[lean_lib]]
+name = "GridSign"
+
+[[lean_lib]]
+name = "GridTests"
+
+[[lean_lib]]
+name = "GuardBits"
+
+[[lean_lib]]
+name = "Homogeneous"
+
+[[lean_lib]]
+name = "Inputs72"
+
+[[lean_lib]]
+name = "MatrixData"
+
+[[lean_lib]]
+name = "Numeric"
+
+[[lean_lib]]
+name = "Ordered"
+
+[[lean_lib]]
+name = "Pair72"
+
+[[lean_lib]]
+name = "PairData"
+
+[[lean_lib]]
+name = "PairRule"
+
+[[lean_lib]]
+name = "PanelRules"
+
+[[lean_lib]]
+name = "Positive3"
+
+[[lean_lib]]
+name = "Proof01"
+
+[[lean_lib]]
+name = "Proof02"
+
+[[lean_lib]]
+name = "Proof03"
+
+[[lean_lib]]
+name = "Proof04"
+
+[[lean_lib]]
+name = "Proof05"
+
+[[lean_lib]]
+name = "Proof06"
+
+[[lean_lib]]
+name = "Proof07"
+
+[[lean_lib]]
+name = "Proof08"
+
+[[lean_lib]]
+name = "Proof09"
+
+[[lean_lib]]
+name = "Proof10"
+
+[[lean_lib]]
+name = "Proof11"
+
+[[lean_lib]]
+name = "Proof12"
+
+[[lean_lib]]
+name = "Proof13"
+
+[[lean_lib]]
+name = "Proof14"
+
+[[lean_lib]]
+name = "Proof15"
+
+[[lean_lib]]
+name = "Proof16"
+
+[[lean_lib]]
+name = "RayInputs"
+
+[[lean_lib]]
+name = "Rays"
+
+[[lean_lib]]
+name = "Realize"
+
+[[lean_lib]]
+name = "Rectangles72"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "Reference72"
+
+[[lean_lib]]
+name = "Roster"
+
+[[lean_lib]]
+name = "Scalars72"
+
+[[lean_lib]]
+name = "Segment0"
+
+[[lean_lib]]
+name = "Segment1"
+
+[[lean_lib]]
+name = "Segment2"
+
+[[lean_lib]]
+name = "Slope72"
+
+[[lean_lib]]
+name = "SlopeData"
+
+[[lean_lib]]
+name = "Squares"
+
+[[lean_lib]]
+name = "Stitch"
+
+[[lean_lib]]
+name = "ToFaces72"
+
+[[lean_lib]]
+name = "Triangles"
+
+[[lean_lib]]
+name = "Zonal72"
+
+[[lean_lib]]
+name = "ComparisonRule"
+
+[[lean_lib]]
+name = "PrecisePi"
+
+[[lean_lib]]
+name = "PriceTheorem"
+
+[[lean_lib]]
+name = "Rounding"
+
+[[lean_lib]]
+name = "Sharp72"
+
+[[lean_lib]]
+name = "Values80"
