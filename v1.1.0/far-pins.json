@@ -1,0 +1,44 @@
+{
+ "150": {
+  "repo": "JUrban/sp2",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "file": "far/certificates/d150.json",
+  "git": "ff6a1ff546ccff8b7e256fcc6f61af92efd31486",
+  "sha256": "da2a08983b8afe17a8af2ca10543ce0c216fde28f4871ebb0258231ffb25fe1f"
+ },
+ "152": {
+  "repo": "JUrban/sp2",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "file": "far/certificates/d152.json",
+  "git": "47cfa7070acf1247784499b5a25f3b19a60aa54d",
+  "sha256": "50a49e221ed0b8da98c01b7fc8efed100c49a1d8dbc6384916d8763bf7901856"
+ },
+ "153": {
+  "repo": "JUrban/sp2",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "file": "far/certificates/d153.json",
+  "git": "7d56bd4386d093407aad4a502f687bdf40df35e0",
+  "sha256": "e92fbba2c8b08b134d781367c5a19ed44fdd75c39d91ebb893b429283a7de5e0"
+ },
+ "155": {
+  "repo": "JUrban/sp2",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "file": "far/certificates/d155.json",
+  "git": "50a0732621fea01c8080ab150e9f008c435663b4",
+  "sha256": "a8fddc3444dcd7b93db4732abc94149d592951eb3bb03b383f0365f48766955b"
+ },
+ "156": {
+  "repo": "JUrban/sp2",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "file": "far/certificates/d156.json",
+  "git": "62289b8a64e83ee713ca9dfa5e15065ef61f4664",
+  "sha256": "244e373d3145ead1860089bd0324db3c1a478438161770186b600dd326576e01"
+ },
+ "157": {
+  "repo": "JUrban/sp2",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "file": "far/certificates/d157.json",
+  "git": "f5a51ec63f2c4c8a0a7eef26221a283f80dadb5a",
+  "sha256": "8a76a61ab5d63804c2416435fa5e89caed80741ff1b777d3679b7df8fdd9fe2d"
+ }
+}

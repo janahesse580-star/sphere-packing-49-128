@@ -1,6 +1,9 @@
-Three-shell upper bounds for sphere packing in dimensions 49 through 128
-Version 1.0.0, 26 December 2026
+Certified sphere packing upper bounds in 165 dimensions
+Version 1.1.0, 26 December 2026
 janahesse580
+https://github.com/janahesse580-star/sphere-packing-49-128/releases/tag/v1.1.0
+
+Includes the mathematical materials of release v1.0.0, identified separately by
 https://doi.org/10.5281/zenodo.25654836
 
 Original software in this work, including the Python and Lean sources, is
@@ -9,11 +12,14 @@ offered under the Apache License, Version 2.0. See LICENSE.
 The author's original articles, documentation, tables and certificate data
 are offered under the Creative Commons Attribution 4.0 International license.
 https://creativecommons.org/licenses/by/4.0/
-Credit janahesse580, cite the version DOI, link the license and indicate changes.
+Credit janahesse580, cite the versioned release, link the license and indicate changes.
 These terms cover only rights the author holds. Third-party material remains
-subject to its own terms. External inputs obtained by scripts/fetch.py are
+subject to its own terms. External inputs obtained by scripts/fetch.py
+and v1.1.0/inputs.py are
 separate works. See proof/PROVENANCE.md for sources, including the historical
 JUrban/sp2 data and Alexey Kravatskiy's dimension-51 matrix input.
+
+See v1.1.0/SOURCES.md for the additional references and reuse terms.
 
 OpenAI Codex contributed to search, derivations, computation, verification
 programs, Lean formalization and writing under the direction of janahesse580.

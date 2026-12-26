@@ -1,0 +1,11 @@
+import N68FaceCode
+namespace Shells.Example68
+open PackingBase Grid PackingM Set
+set_option autoImplicit false
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 30000
+def pF022P0 : Panel := ⟨4000000, 4000000, 4451760, 4474543, 4451760, 4474543⟩
+theorem checkF022P0 : (pF022P0.cert 2 2 0 false 5510) = true := by
+  decide +kernel
+end Shells.Example68
+#print axioms Shells.Example68.checkF022P0

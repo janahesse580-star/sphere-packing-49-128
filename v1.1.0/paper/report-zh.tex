@@ -1,0 +1,135 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr,xeCJK}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\definecolor{ink}{HTML}{112E42}
+\definecolor{teal}{HTML}{006861}
+\definecolor{grey}{HTML}{536A7A}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={165 个维度的一般等球堆积上界},pdfauthor={janahesse580}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{ink}\small\sffamily 高维等球堆积\quad / \quad 一般上界}
+\rhead{\color{grey}\small\sffamily janahesse580}
+\lfoot{\color{grey}\footnotesize\sffamily 预印本 \href{https://github.com/janahesse580-star/sphere-packing-49-128/releases/tag/v1.1.0}{v1.1.0}\quad 2026 年 12 月 26 日}
+\rfoot{\color{teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.22}
+\raggedbottom
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[1]{#2}{chapter.\thepage}{\color{teal}\sffamily\bfseries\small #1\par}\vspace{2pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\parttitle}[1]{\par\vspace{4pt}{\color{teal}\sffamily\bfseries #1\par}\nopagebreak}
+\newcommand{\code}[1]{{\normalfont\ttfamily\detokenize{#1}}}
+\makeatletter
+\let\tableinput\@@input
+\makeatother
+\begin{document}
+\topic{01\quad 成果与口径}{165 个维度的一般等球堆积上界}
+{\large janahesse580}\hfill {\small 研究增补报告\quad 2026 年 12 月 26 日}
+
+在 49 至 128 维中，本版严格收紧首版的 14 项上界。在 129 至 196 维的 68 个维度以及单列的 197 至 279 维的 83 个维度，本版逐维给出严格低于指定外部目标的上界。全部结果适用于任意正半径、任意满足中心距约束的欧氏等球堆积，包括非周期堆积。
+
+\parttitle{三个比较组}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lrlrr@{}}
+\toprule
+组别 & 项数 & 未舍入参照 & 最小降幅下界 & 最大降幅下界\\
+\midrule
+首版范围 &14&本项目 v1.0.0 & $0.00005729\%$ & $0.00891980\%$\\
+129 至 196 维 &68&JUrban 的 a18 & $0.00000869\%$ & $9.51810328\%$\\
+197 至 279 维 &83&JUrban 的 a18 & $0.00001595\%$ & $6.21864154\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+首版改善维度是 51、55、64、68、72、73、97 至 103、119。原范围内其余 66 维沿用首版。外部对照锁定在
+\href{https://github.com/JUrban/sp2/tree/fcd7f658e7b1b15bf1811608e59fe8775300dc1a/sprint/a18}{JUrban/sp2 的 sprint/a18，提交 fcd7f658}。
+另列 \href{https://github.com/alexlegeartis/SpherePackings/tree/f9bbca3fdd4734ee73628494690a8cec1e111622}{Kravatskiy 表}的 48 项显示值，供核对数量级。显示值不参与严格降幅计算。
+
+\parttitle{如何核对一个数字}
+设 $\Delta_n$ 为任意等球堆积上体积密度的上确界，$B$ 为新可行证书的目标，$J$ 为该行的参照目标。取 $D=10^{65}$。完整表中 $E$ 是 \code{upper_e65}，$L$ 是 \code{reference_lower_e65}。程序证明
+\[
+ \Delta_n\le B<E/D<L/D<J<(L+1)/D,\qquad (E-1)/D<B .
+\]
+因此 $(L-E)/D$ 是目标差的严格下界。百分比列以 $10^{-22}$ 为步长向下取整，计算式是
+$10^{-22}\lfloor10^{24}(L-E)/L\rfloor$。这里 $L/D$ 界定的是参照证书目标，不是堆积密度下界。读表时应把端点整数按任意精度整数处理。
+
+164 维的改善最大。其新旧端点为
+\[
+\begin{aligned}
+L&=3056253519422868274082969719802831112040,\\
+E&=2765356152692375362209526359121226123936.
+\end{aligned}
+\]
+这给出超过 $9.5181\%$ 的保守降幅。结论限于所列比较，未确定精确最密度，也未主张全球优先权。
+
+\topic{02\quad 数学方法}{原点向量、壳层与全域不等式}
+\parttitle{把函数变成任意堆积的上界}
+令 $\nu=n/2$，按最小中心距 $r_0=\sqrt{s/(2\pi)}$ 归一化。取
+\[
+ L_j(t)=\sum_{i=0}^j\binom ji\frac{(-t)^i}{(\nu)_i},\quad
+ P=\sum_jz_j L_j,\qquad H=\sum_j(-1)^j z_j L_j .
+\]
+在 $t=2\pi\|x\|^2$ 下令 $f(x)=e^{-t/2}P(t)$，傅里叶变换将 $P$ 换为 $H$。要求 $H\ge0$、$H(0)>0$。选紧支撑正半定核 $K$，记 $W=K(0,0)$。对任意距离至少 $r_0$ 的点对和两两分离的三点验证
+\[
+\begin{aligned}
+ f(x)+2K(0,x)+K(x,x)&\le0,\\
+ K(b-a,c-a)+K(a-b,c-b)+K(a-c,b-c)&\le0 .
+\end{aligned}
+\]
+在周期点集上相加。泊松求和给出点对项下界，逐基点的 Gram 和非负。互异指标按三角形合并，重合两个指标的项并入点对，只剩全同指标的代价。乘以单球体积得到
+\[
+ B=\frac{(s/8)^\nu}{\Gamma(1+\nu)}\frac{P(0)+W}{H(0)}.
+\]
+对一般中心集，取边长 $T$ 的半开立方体内全部点，以周期 $T+r_0$ 复制即可控制点数。用这类立方体覆盖球形观察窗，先令窗半径趋于无穷，再令 $T$ 增大，边界体积损失消失。
+
+\parttitle{为何能放开原点}
+非零点的壳核按球谐次数分块。设常数块的 Gram 矩阵 $M$ 正定，基向量为 $g_i$，非零特征带因子 $\sqrt d$。在原点取 $-\sum_i(M^{-1}u)_i g_i/\sqrt d$，则原点费用恰为 $u^\top M^{-1}u/d$。原点与壳 $i$ 的内积为 $-u_i h(r)/B_0$，其中 $h$ 为径向剖面，$B_0$ 是壳内的归一化常数。原点向量不会改变互异三点的循环和。51、97、119 维采用此法，51 维还将两个三壳核与一个矩阵核作正交直和。
+
+\parttitle{证明覆盖整个连续区域}
+对 $k$ 壳，利用角多项式的符号及径向对数斜率的单调性，将三点约束归约为 $1+3k(k-1)$ 个闭矩形检验。68 维六壳对应 91 项。51 维的矩阵核另验单位立方体。两套程序分别做展开与插值、射线正性与区间判号。完整推导、端点处理和第三方资料见英文增补论文及首版论文。
+
+\topic{03\quad 逐维对照}{首版的全部改进与扩展示例}
+本页列出首版全部 14 个改进以及高维各组的代表行。两列上界都向上舍入，降幅按精确区间向下取整。英文论文附录和 \code{bounds.csv} 覆盖全部 165 项，\code{extension.csv} 单列 197 至 279 维的 83 项。
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}rrrrc@{}}
+\toprule
+维数 & 参照上界 & 新上界 & 降幅（\%） & 方法\\
+\midrule
+\tableinput summary-zh.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+\parttitle{表中符号}
+F 表示原点自由向量，S 后的整数为壳数，J 表示单壳与径向函数联合改进，R 表示纯径向新函数。全表中的 P 表示沿用原径向函数及尺度、仅替换壳剖面的六项。
+
+\parttitle{哪些变化算作改进}
+150、152、153、155、156、157 维的 Laguerre 系数和尺度逐项不变。外部角向系数来自同一固定提交的 \code{far}。新剖面和权重降低了原点费用，程序直接证明 $0<a^2/d<C_{\rm a18}$。另外 145 个高维证书的径向系数不与原函数成比例。所有入选行中，单纯尺度收紧为 0 项，单纯显示变化为 0 项。
+
+\topic{04\quad 复算与形式化}{证书边界及复现方法}
+\parttitle{从公开包复现}
+使用 64 位 CPython，安装根目录 \code{requirements.txt} 锁定的依赖。保持 Python 断言开启。下列命令均从解压后的项目根目录运行。
+\begin{quote}\small\ttfamily
+python -B v1.1.0/inputs.py\\
+python -B v1.1.0/reproduce.py\\
+python -B v1.1.0/reproduce.py -{}-replay 164\\
+python -B v1.1.0/formal/verify.py
+\end{quote}
+第一条只取回固定的外部数据，并校验 Git 对象及文件摘要。第二条核对原始见证、双份证明记录、整数端点和逐维选优。第三条重新执行 164 维两套数学检查。最后一条核对 Lean 源码、依赖和已存编译记录。全量重放、离线输入及从头编译见复现说明。
+
+\parttitle{两套验证器的边界}
+第一套以有理数、整数及多项式变换为主。第二套独立生成 Laguerre 多项式，以复根隔离或向外包围的区间算术处理半轴。二者共用 python-flint 底层算术库。另用 Python 标准库的分数消元与反正切交错级数复核端点。错误端点、漏算费用、不定矩阵、奇异常数块和内部取负的多项式均列入反例测试。简单测试不能替代整个定义域上的证明。
+
+\parttitle{Lean 只覆盖对应的旧端点}
+首版已有 72 维端到端定理。本次增补 51、55、68、73、97 至 103 及 119 维的旧端点定理。它们量化任意球心集合、任意正半径及中心距条件。源码和编译回执以精确分子及散列绑定，定理清单见 \code{formal/targets.csv}。这 13 项均只覆盖旧值。新上界的依据是数学证明及精确计算证书。51 维的新原点向量仍待形式化。
+
+\parttitle{来源、署名及版本}
+本报告与英文论文署名 janahesse580。OpenAI Codex 协助推导、编程、计算、复核及写作，材料尚未经过同行评议。首版 \href{https://doi.org/10.5281/zenodo.25654836}{v1.0.0 的 DOI} 仅标识原版。增补材料以本版 GitHub 固定提交及 Release 为准。原创文稿和数据采用 CC BY 4.0，原创代码采用 Apache 2.0，第三方材料保留原许可和署名。
+\end{document}

@@ -1,0 +1,68 @@
+{
+ "n": 160,
+ "upper_e65": 13824426755770292905702293902115827473081,
+ "geometry": [
+  {
+   "grid": 176,
+   "boxes": {
+    "0/00/total": [
+     1,
+     0
+    ]
+   },
+   "shape": [
+    [
+     2,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "signs": [
+    44,
+    43
+   ]
+  }
+ ],
+ "spectrum_taylor": [
+  2048,
+  1096,
+  1054,
+  533,
+  16
+ ],
+ "tail_taylor": [
+  2048,
+  1096,
+  977,
+  521,
+  16
+ ],
+ "matrix51": false,
+ "audit": [
+  [
+   "1",
+   "1043/1000",
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    4
+   ]
+  ]
+ ],
+ "sha256": "d5ec35c9f5fe796e66ee31a4a0fc05f6cccf4d1fdff3ea6ad6df51b1f6c89e2b",
+ "method": "Taylor balls on both infinite rays"
+}

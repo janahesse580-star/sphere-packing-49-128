@@ -1,3 +1,17 @@
+# Certified upper bounds for sphere packing
+
+**janahesse580 · Preprint v1.1.0 · 26 December 2026**
+
+[Release](https://github.com/janahesse580-star/sphere-packing-49-128/releases/tag/v1.1.0) · [English paper](v1.1.0/paper/supplement.pdf) · [中文报告](v1.1.0/paper/report-zh.pdf) · [Exact bounds](v1.1.0/bounds.csv) · [Proof and reproduction guide](v1.1.0/README.md) · [中文说明](v1.1.0/README.zh.md)
+
+The [v1.1.0 supplement](v1.1.0/) improves 14 first-release endpoints and gives 151 further upper bounds in dimensions 129 through 279 relative to the pinned [a18 objectives](https://github.com/JUrban/sp2/tree/fcd7f658e7b1b15bf1811608e59fe8775300dc1a/sprint/a18). All apply to unrestricted congruent-ball packings. The [full coverage table](v1.1.0/coverage.csv) includes the 66 unchanged dimensions. The [formal theorems](v1.1.0/formal/targets.csv) concern the earlier values only.
+
+From the repository root, install the dependencies in `requirements.txt`, run `python -B v1.1.0/inputs.py`, then `python -B v1.1.0/reproduce.py`. Add `--replay 164` to the latter command to regenerate both proofs in dimension 164.
+
+The original [v1.0.0 tag](https://github.com/janahesse580-star/sphere-packing-49-128/tree/v1.0.0), release assets and version DOI remain available. The older report and the root-level `bounds.csv` below describe that first release.
+
+---
+
 # Three-shell upper bounds for sphere packing in dimensions 49 through 128
 
 **janahesse580 · Preprint v1.0.0 · 26 December 2026**  

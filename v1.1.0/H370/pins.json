@@ -1,0 +1,250 @@
+{
+ "130": {
+  "sha": "2a06f8f4cc1ad938551c93ce7a11e664f69c074d",
+  "file": "sprint/a18/certificates/d130.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "1.498601777571633E-20",
+  "sha256": "145fee1d80df9d5dda84b79ff69f5c474f502dc32fec79555928a98cfba7e17b"
+ },
+ "131": {
+  "sha": "3f34de0e6ff0fba88d27ae5c578190915e944052",
+  "file": "sprint/a18/certificates/d131.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "1.028791487349172E-20",
+  "sha256": "fb305e3bfa5bc1e287591b2d2cddb24b14d8416f395d553baeca9b95fe2d51e8"
+ },
+ "132": {
+  "sha": "26ae49483883915580d56d3eb0d77c946419e434",
+  "file": "sprint/a18/certificates/d132.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "7.111945177649856E-21",
+  "sha256": "bcbd4b2a3be7f087f20419d86cdd6cc63f1ce27459aaba19a82f7fbe8fe272e4"
+ },
+ "133": {
+  "sha": "2eef356fb88c0be763f61b8fb26001a1c1aff602",
+  "file": "sprint/a18/certificates/d133.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "5.034698257577626E-21",
+  "sha256": "48613f0234716d9d3d94d8f30c58156ba15bf358a1e9f4dc39625df50b35099e"
+ },
+ "134": {
+  "sha": "0db7ba555613f848e2e67cd2277d05cf1b9fe160",
+  "file": "sprint/a18/certificates/d134.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "3.303290382882689E-21",
+  "sha256": "e406c96c3932f25943ffc3ae7262165ffb54338453c44fa0c76ff35e59f09fc4"
+ },
+ "135": {
+  "sha": "7a61c1aeaaef4c819416e77583482b5c55db58b8",
+  "file": "sprint/a18/certificates/d135.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "2.310864731901559E-21",
+  "sha256": "503d9616dc3d8a1ce331a46ad22c57847664e1b7c8e983f7aabd8d3a533a3da9"
+ },
+ "136": {
+  "sha": "491afab2538e681d8df4914548790090d4eaa2bc",
+  "file": "sprint/a18/certificates/d136.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "1.550486612420754E-21",
+  "sha256": "7d4bb1eb998e16bf0ae9ffdf8950372725ec2688b12df0a83314ef6b2bab0ca2"
+ },
+ "137": {
+  "sha": "1c9953c47fc96dff1f969f266172d602393ac499",
+  "file": "sprint/a18/certificates/d137.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "1.029848863622275E-21",
+  "sha256": "903a4d4169b798c8a8a51f9561287dac70ee1df9cc03d62253885a33f2833ffd"
+ },
+ "138": {
+  "sha": "57a287a5bf57e9bcd905cf9da0f11ad13193956a",
+  "file": "sprint/a18/certificates/d138.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "6.924450429858396E-22",
+  "sha256": "cc2b987cf7e4543ec3f42b49a57c6f01201dc25d355d9fb178839b65ec614909"
+ },
+ "139": {
+  "sha": "12759325a92dad0de5857eb594cd05463646e357",
+  "file": "sprint/a18/certificates/d139.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "4.576947200005365E-22",
+  "sha256": "57f1934a50dd1eb7c0268016240e1d2ea10d2f559f59595fab2409a8f21b79c9"
+ },
+ "140": {
+  "sha": "cacf5a350738012670b8f956cfc39ae439e20456",
+  "file": "sprint/a18/certificates/d140.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "3.091061718516636E-22",
+  "sha256": "b40a917fcc22e1b8a1479e5a655d5de6751ea641017164b8b20b2ad132e88e1f"
+ },
+ "141": {
+  "sha": "ca08fa6aba99f809b368d9c32f3f10a26833e3bf",
+  "file": "sprint/a18/certificates/d141.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "2.253534756143004E-22",
+  "sha256": "d33d8e1433ccc0487f509a26bc14b1cdfa81d1cbcb91794fa8965fa4e1aeb6c5"
+ },
+ "142": {
+  "sha": "488ab02987b6dc90434fdb1fe92d3646ed2f5d38",
+  "file": "sprint/a18/certificates/d142.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "1.449161849615314E-22",
+  "sha256": "70823d7e7480ed478518b4e2578242ed6bad3eca61bf45cc52805299ddf87be0"
+ },
+ "143": {
+  "sha": "686d2435252a90cf38aedbd7b83fdf08af270498",
+  "file": "sprint/a18/certificates/d143.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "1.005673139879056E-22",
+  "sha256": "47254ef9c3008c68df44f4d86a0608c31b314e8b4a5cd73d8570941716ad9025"
+ },
+ "144": {
+  "sha": "1aca38eb263475aa4a257f9031cc067a621bdd93",
+  "file": "sprint/a18/certificates/d144.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "6.795978994644876E-23",
+  "sha256": "345a2acd8296563ef35c0d6b191e4e87f46caaa97f7740ec64ca4a4798557cb5"
+ },
+ "145": {
+  "sha": "e272a2309126fdb09b893f48927adbb95f3ed750",
+  "file": "sprint/a18/certificates/d145.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "4.679339366301368E-23",
+  "sha256": "dd949049a3ef9859fdeada96490bff5ec924ca184ab8aed639b2840a1e0425f3"
+ },
+ "146": {
+  "sha": "0dae1f5d6264d4d7b1394474997c475d637f46c8",
+  "file": "sprint/a18/certificates/d146.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "3.282780704880762E-23",
+  "sha256": "f49755849385fd72601b759fb251e4bcfbb7baded42c2b05c880af0d29f82328"
+ },
+ "147": {
+  "sha": "eefe9fde1f42fe9b62053e2fff125047dfb25f48",
+  "file": "sprint/a18/certificates/d147.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "2.222627827021755E-23",
+  "sha256": "2ac21793fe89ae78e9e3aa5649e278513c3518e8f900ff7e8b5d007f394cbecd"
+ },
+ "148": {
+  "sha": "f208a18beb4d7c3f693952240c4ec9a5ebed0bbb",
+  "file": "sprint/a18/certificates/d148.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "1.480538622123857E-23",
+  "sha256": "53223babdc6e0fd80a3b7242aa6d5595543c0168e7eaa311a2b0ac451add57c6"
+ },
+ "149": {
+  "sha": "fd085c1ee30a3de916ae660716a847e5e27d1402",
+  "file": "sprint/a18/certificates/d149.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "9.820126266696487E-24",
+  "sha256": "f192e1ea13b43ef547f33e02122ff47d33f348a145328f2a97d287f8faaaa640"
+ },
+ "150": {
+  "sha": "b4f963c53544366527aa567aaaef5b8a88eb049c",
+  "file": "sprint/a18/certificates/d150.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "6.501558222908244E-24",
+  "sha256": "982e28119ed6aa1290c89f1467d7531b22d8a11bc879db6f146425c7c0ca197a"
+ },
+ "151": {
+  "sha": "6385a31e2033a55a8268767407ffb2dbdeff9e7a",
+  "file": "sprint/a18/certificates/d151.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "4.399735389082310E-24",
+  "sha256": "d46499318e676c203202cd296024c8c3cef7f4ff63f3042f2e67534e466c3130"
+ },
+ "152": {
+  "sha": "c5f0f0befc53dd42a414b94e14490e4ffd699b33",
+  "file": "sprint/a18/certificates/d152.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "2.954286250103666E-24",
+  "sha256": "0bd746f98351d17d1554156fa421ad95ac3b55eaac072a86c750a26fd73c3cf7"
+ },
+ "153": {
+  "sha": "bf5c0d42e1551200224f6dd5697c822960b21b98",
+  "file": "sprint/a18/certificates/d153.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "2.014181376796255E-24",
+  "sha256": "ea97f0efeb243bf5afb9bddb084ac4424123c74668d482b3e34d8dad764da4b7"
+ },
+ "154": {
+  "sha": "19a7c494b4f3e60de3b8bc28e5b5689e9c8227a1",
+  "file": "sprint/a18/certificates/d154.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "1.406909152120818E-24",
+  "sha256": "57acee6a4c7e215d5d99370416f83cc1802e57777a6851e5d6b341cdb8726279"
+ },
+ "155": {
+  "sha": "988bd013128c5e447ddc9b0ee539757e32288bae",
+  "file": "sprint/a18/certificates/d155.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "9.559807335644740E-25",
+  "sha256": "9ae84f3e146c02fa664367510de02c0a6f2cd6ca0f1b229d036faf4983c75af6"
+ },
+ "156": {
+  "sha": "fd99111dc2e57780fa4c25377a52899e1920f2c1",
+  "file": "sprint/a18/certificates/d156.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "6.511438383852992E-25",
+  "sha256": "79c0ed36b7e295af7dc0175480ebce1652d27163f8cbb427a08dca484cfb01eb"
+ },
+ "157": {
+  "sha": "378cbacff7622f82c60c482679ab2c6b26bfe884",
+  "file": "sprint/a18/certificates/d157.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "4.524025430140808E-25",
+  "sha256": "1dbeda0d65e9c8adfc655559395f10ed1f4f45fb3e02bcf3ed26de0856097131"
+ },
+ "158": {
+  "sha": "337e0897405c84970af4e5e7191d4b7bd906fbef",
+  "file": "sprint/a18/certificates/d158.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "3.163380119721003E-25",
+  "sha256": "e09c82432331481f61269a8393ba9b27c2a80aba81a2ea296325ba6fb75c2cf7"
+ },
+ "159": {
+  "sha": "ba21d2a9718732b63715cf76a495bfe83dd56ad8",
+  "file": "sprint/a18/certificates/d159.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "2.111154163537689E-25",
+  "sha256": "344497b22ce16a7bbf4795b1989d7414b4b768ab0173b30f0d0b2f39714fc337"
+ },
+ "160": {
+  "sha": "4806176d21108f705640c3392d561b8583916705",
+  "file": "sprint/a18/certificates/d160.json",
+  "ref": "fcd7f658e7b1b15bf1811608e59fe8775300dc1a",
+  "repo": "JUrban/sp2",
+  "upper": "1.405372918005994E-25",
+  "sha256": "0fb6fcd6376a508ea1045fb869e2449b77421d389c993813604a9ada8ca6578d"
+ }
+}

@@ -1,3 +1,15 @@
+# 一般等球堆积密度上界
+
+**janahesse580 · 预印本 v1.1.0 · 2026 年 12 月 26 日**
+
+[正式版本](https://github.com/janahesse580-star/sphere-packing-49-128/releases/tag/v1.1.0) · [中文报告](v1.1.0/paper/report-zh.pdf) · [英文论文](v1.1.0/paper/supplement.pdf) · [精确主表](v1.1.0/bounds.csv) · [复现说明](v1.1.0/README.zh.md)
+
+本版收紧了首版的 14 个上界，另在 129 至 279 维逐项给出低于指定 a18 未舍入目标的 151 个上界。全部适用于任意等球堆积。[覆盖表](v1.1.0/coverage.csv) 同时列明首版沿用的 66 维。Lean 定理仍对应首版端点。
+
+以下说明及根目录的 `bounds.csv` 对应 [v1.0.0](https://github.com/janahesse580-star/sphere-packing-49-128/releases/tag/v1.0.0)，首版版本 DOI 不变。
+
+---
+
 # 49 至 128 维一般等球堆积上界的三壳证书
 
 **janahesse580 · 预印本 v1.0.0 · 2026 年 12 月 26 日**  
