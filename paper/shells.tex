@@ -1,0 +1,457 @@
+% Version 1.0.0. Compile with Tectonic or XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=15pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,xcolor,fancyhdr,xurl}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142F47}
+\definecolor{teal}{HTML}{006663}
+\definecolor{grey}{HTML}{536A7A}
+\hypersetup{pdftitle={Three-shell upper bounds for sphere packing in dimensions 49 through 128},pdfauthor={janahesse580},linkcolor=teal,urlcolor=teal,citecolor=teal}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{ink}Sphere packing\quad / \quad Three-shell bounds}
+\rhead{\small\sffamily\color{grey}janahesse580}
+\lfoot{\sffamily\footnotesize\color{grey}Preprint \href{https://github.com/janahesse580-star/sphere-packing-49-128/releases/tag/v1.0.0}{v1.0.0}\quad 26 December 2026\quad \href{https://doi.org/10.5281/zenodo.25654836}{doi:10.5281/zenodo.25654836}}
+\rfoot{\sffamily\small\color{teal}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\spt}{\mathcal S}
+\newcommand{\Bnd}{\mathcal B}
+\newcommand{\shell}{\mathcal K}
+\newcommand{\arthead}[1]{\section{\color{ink}#1}}
+\newcommand{\minorhead}[1]{\par\medskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\allowdisplaybreaks[2]
+\setlength\parindent{1.25em}
+\setlength\emergencystretch{1.5em}
+\raggedbottom
+\makeatletter
+\let\tableinput\@@input
+\makeatother
+\begin{document}
+\begin{center}
+{\color{ink}\bfseries\LARGE Three-shell upper bounds for sphere packing\\[3pt] in dimensions 49 through 128\par}
+\vspace{10pt}
+{\large janahesse580}\par
+{\small\color{grey}Preprint, 26 December 2026\quad $\cdot$\quad Not peer reviewed\par}
+\end{center}
+\begin{abstract}
+We construct explicit three-point certificates for unrestricted sphere packing in 80 consecutive dimensions. A radial factor whose reciprocal has nondecreasing logarithmic slope reduces the cyclic sign test for $k$ distance shells to $3k(k-1)+1$ bivariate polynomial inequalities. Each harmonic has its own positive semidefinite matrix of interactions between shells. For $k=3$, two programs verify all 19 inequalities per component. In dimension 51 we combine two such components with a matrix-valued angular kernel. All 80 bounds strictly improve on the corresponding unrounded \emph{sp2} a18 objectives at revision \code{fcd7f658}. The smallest reduction exceeds $0.0221\%$ and the largest exceeds $0.7577\%$. Two exact verification programs cover the full range. In dimension 72 we also give an end-to-end Lean 4 proof for arbitrary packings.
+\end{abstract}
+
+\arthead{The result}\label{sec:main}
+For centers $X\subset\RR^n$ separated by at least $2\rho>0$, put
+\[
+ \overline\delta(X,\rho)=\limsup_{T\to\infty}
+ \frac{\vol\big(B_T(0)\cap\bigcup_{x\in X}B_\rho(x)\big)}{\vol B_T(0)} .
+\]
+Balls may be closed. The sphere packing constant $\Delta_n$ is the supremum of these upper densities. For each $n$, write $E_n$ and $L_n$ for the integers in columns \code{upper_e65} and \code{public_lower_e65} of \code{bounds.csv}. Let $J_n$ denote the unrounded certificate objective of the a18 entry in Urban's repository at revision \code{fcd7f658}~\cite{U}.
+
+\begin{theorem}\label{thm:main}
+For each integer $49\le n\le128$, the witnesses specified in Appendix~\ref{tab:bounds} satisfy
+\[
+ \Delta_n\le \Bnd_n < E_n\,10^{-65}< L_n\,10^{-65}< J_n.
+\]
+Here $\Bnd_n$ is the expression in \eqref{eq:objective} evaluated on the new witness. The upward-rounded bounds in the appendix also lie strictly below $J_n$.
+\end{theorem}
+
+\noindent For example, $\Delta_{72}<5.81746354460871\cdot10^{-11}$ and
+$\Delta_{97}<4.68074765303895\cdot10^{-15}$. The comparison concerns values of upper bounds. We make no claim of optimality or global priority. The proof of feasibility occupies Sections~\ref{sec:analytic}--\ref{sec:check}. Section~\ref{sec:prices} establishes the strict numerical comparisons.
+
+\minorhead{Background}
+We use the Fourier bound of Cohn and Elkies~\cite{CE} together with the cyclic three-point condition of Cohn, de Laat and Salmon~\cite[Eq.~(2.4)]{CDS}. The two-shell construction of Kravatskiy~\cite{K2} suggests retaining distinct interactions between length classes. Urban's a18 coefficients~\cite{U} already allow a free amplitude. Below, with multipliers $a,d$, this corresponds to $a=Ct$ and $d=Ct^2$. Direct sums also have precedents~\cite{R}. Our focus is the combination of a rational radial profile, a finite reduction for arbitrarily many shells and explicit, checked three-shell solutions.
+
+\arthead{A bound for arbitrary packings}\label{sec:analytic}
+Choose $s_0>0$, write $r_0=\sqrt{s_0/(2\pi)}$ and normalize the minimal center distance to $r_0$. Write $r=\|x\|/r_0$ for a length and $s=2\pi\|x\|^2=s_0r^2$ for the argument of the radial polynomial. Set $\nu=n/2$ and
+\[
+ \ell_j(s)=\sum_{i=0}^j\binom ji\frac{(-s)^i}{(\nu)_i},
+ \quad P=\sum_j z_j\ell_j,\quad H=\sum_j(-1)^jz_j\ell_j,\quad
+ f(x)=e^{-s/2}P(s),
+\]
+where $(\nu)_i$ is the rising factorial. Our Fourier phase is $-2\pi i x\cdot y$.
+The generating series of $\ell_j$ weighted by $(\nu)_ju^j/j!$, after multiplication by $e^{-s/2}$, is
+\[
+ (1-u)^{-\nu}\exp\!\left(-\pi\|x\|^2\frac{1+u}{1-u}\right).
+\]
+The Gaussian transform replaces $u$ by $-u$. Comparing coefficients near $u=0$ is justified by a Gaussian majorant on smaller disks and gives
+$\widehat f(y)=e^{-\pi\|y\|^2}H(2\pi\|y\|^2)$.
+
+\begin{prop}\label{prop:analytic}
+Suppose $H\ge0$ on $[0,\infty)$ and $H(0)>0$. Let $K$ be a positive semidefinite real symmetric kernel on $\{0\}\cup\{x:\|x\|\ge r_0\}$, zero when either argument has sufficiently large norm. Assume
+\begin{align}
+ f(x)+2K(0,x)+K(x,x)&\le0 \quad(\|x\|\ge r_0),\label{eq:pair}\\
+ \sum_{\mathrm{cyc}}K(q-p,u-p)&\le0\label{eq:cyclic}
+\end{align}
+for every triple $p,q,u$ with all mutual distances at least $r_0$. Then
+\begin{equation}\label{eq:objective}
+ \Delta_n\le \Bnd_n=
+ \frac{(s_0/8)^{n/2}}{\Gamma(1+n/2)}
+ \frac{P(0)+K(0,0)}{H(0)} .
+\end{equation}
+No continuity of $K$ is required.
+\end{prop}
+\begin{proof}
+Take a periodic packing with $N>0$ representatives $p_i$ modulo a lattice $\Lambda$ of covolume $V$. The mean over roots $p_i$ of the sum of $f$ over all displacements is, by Poisson summation,
+\[
+ \frac{1}{NV}\sum_{\xi\in\Lambda^*}\widehat f(\xi)
+ \left|\sum_i e^{2\pi i \xi\cdot p_i}\right|^2\ge \frac{N}{V}H(0).
+\]
+The sums converge absolutely since $f$ is Schwartz. At each root add the sum of $K$ over all ordered pairs of displacements, including zero. This is a finite sum after removing zero terms and is nonnegative by positive semidefiniteness. The two zero displacements give $K(0,0)$, the zero displacement in the first sum gives $P(0)$, and each single nonzero neighbor contributes the left side of \eqref{eq:pair}. For the remaining triples, group unordered triples modulo simultaneous translation by $\Lambda$. Each orbit gives twice \eqref{eq:cyclic}, since a nonempty finite set has trivial translation stabilizer and each choice of root has exactly one translate in the representative list. This counting also covers repeated cosets. There are only finitely many orbits with a nonzero term. The mean is thus at most $P(0)+K(0,0)$. Multiplying the resulting bound on $N/V$ by the volume of a ball of radius $r_0/2$ gives \eqref{eq:objective}.
+
+Partition space into half-open cubes of side $b$. Repeating the centers in any one such cube at period $b+r_0$ along each coordinate produces a valid periodic packing. Thus their count times the volume of one ball is at most $\Bnd_n(b+r_0)^n$, also for an empty cube. Every cube containing the center of a ball meeting $B_T(0)$ lies in $B_{T+r_0/2+\sqrt n b}(0)$. Summing over these disjoint cubes, dividing by $\vol B_T(0)$ and taking the upper limit gives $\Bnd_n(1+r_0/b)^n$. Let $b$ tend to infinity and use scale invariance.
+\end{proof}
+
+
+\arthead{Harmonic matrices on distance shells}\label{sec:shell}
+Write $G_m$ for the dimension-$n$ zonal polynomial normalized at one. Thus $G_0=1$, $G_1(t)=t$, and
+\[
+ (n+m-3)G_m(t)=(n+2m-4)tG_{m-1}(t)-(m-1)G_{m-2}(t)
+ \quad(m\ge2).
+\]
+By the spherical harmonic addition theorem, $G_m$ is the inner product of unit feature vectors on the sphere, with $G_0$ represented by the constant one~\cite{S}.
+
+Take $1=b_0<b_1<\cdots<b_k=L<\sqrt2$ and assign length $r$ to shell $i$ when $b_i\le r<b_{i+1}$. For each harmonic take a real symmetric positive semidefinite $k\times k$ matrix $M_m$, with only finitely many nonzero matrices and $(M_0)_{00}=1$. Put
+\[
+ W_{ij}(t)=\sum_m (M_m)_{ij}G_m(t),\qquad B=W_{00}(1)\ge1.
+\]
+For positive $a,d$ and positive $h$ on $[1,L]$, define a component $\shell$ by
+\begin{equation}\label{eq:kernel}
+ \shell(0,0)=\frac{a^2}{d},\quad
+ \shell(0,x)=-\frac{a}{B}h(r)(M_0)_{0i},\quad
+ \shell(x,y)=\frac{d}{B^2}h(r)h(v)W_{ij}(t).
+\end{equation}
+Here $x,y$ are nonzero, of normalized lengths $r,v$ in shells $i,j$ and angle cosine $t$. Extend by symmetry and use zero if a length is at least $L$. The extension of $h$ to $L$ is used only for closed-interval estimates.
+
+For each $m$, choose Gram vectors $e_{mi}$ for $M_m$. At nonzero $x$ in shell $i$, tensor $e_{mi}$ with the unit harmonic feature in direction $x$, multiply by $\sqrt d\,h(r)/B$, and take the direct sum over $m$. Use $-a e_{00}/\sqrt d$ at zero in the constant harmonic space and zero in every other space. The resulting inner products are \eqref{eq:kernel}. Consequently $\shell$ is positive semidefinite. For $h=D/N$ the amount subtracted from $f$ in \eqref{eq:pair} is
+\begin{equation}\label{eq:gain}
+ V_i(r)=-2\shell(0,x)-\shell(x,x)
+ =\frac{D(r)}{B N(r)^2}
+ \left(2a(M_0)_{0i}N(r)-\frac{d W_{ii}(1)}{B}D(r)\right).
+\end{equation}
+We add components before checking \eqref{eq:pair}. The charge $K(0,0)$ is the sum of their separate $a^2/d$.
+
+\minorhead{Rational profile}
+A separate polynomial $g$ in the $G_m$ basis determines the length dependence. With a common positive scaling left implicit, set
+\begin{equation}\label{eq:profile}
+ N(r)=2\frac{g(r/2)-g(1/2)}{r-1},\qquad
+ D(r)=\frac{g(1/2)-g(1-r^2/2)}{r-1}.
+\end{equation}
+The apparent singularities cancel and $N(1)=D(1)=g'(1/2)$. These ratios are suggested by a triangle with side lengths $1,1,r$. Its two equal angles have cosine $r/2$, and the remaining angle has cosine $1-r^2/2$. Replacing $g$ by $g-g(1/2)$ and using $h(1)=1$ makes its weighted cyclic sum vanish, since
+\[
+ 2h(r)\big(g(r/2)-g(1/2)\big)+g(1-r^2/2)-g(1/2)=0.
+\]
+This identity motivates a profile only. The actual six polynomials $W_{ij}$ for three shells can differ from $g$ and must pass the full tests below.
+
+\arthead{Reducing triangles to rectangles}\label{sec:faces}
+Put $R=1/h=N/D$ and $\tau=1-1/(2L^2)$. We impose the following sufficient conditions.
+\begin{enumerate}
+\item $R$ is positive and continuously differentiable on $[1,L]$, and
+$\eta(r)=rR'(r)/R(r)$ is nondecreasing.
+\item $W_{0j}\le0$ on $[-1,1/2]$ for all $j$, and $W_{0j}$ is nondecreasing on $[1/2,\tau]$.
+\item For $i,j\ge1$ require $W_{ij}\le0$ on $[-1,\tau_{ij}]$, where
+\[
+ \tau_{ij}=\frac{b_{i+1}^2+b_{j+1}^2-b_1^2}{2b_{i+1}b_{j+1}}.
+\]
+\end{enumerate}
+The cosine $(x^2+y^2-z^2)/(2xy)$ increases in either adjacent side and decreases in the opposite side on $[1,L]^3$, since $x^2+z^2-y^2\ge2-L^2>0$ and similarly in $y$. In particular $1/2\le\tau_{ij}\le\tau$. If the largest side is at least $L$, the only possible surviving term is opposite a largest side, with cosine at most $1/2$. Its sign follows from condition 2 if a remaining side has label zero, and from condition 3 otherwise. This covers degenerate triangles as well. If all three sides are in shells of positive index, condition 3 applies at every vertex.
+
+In the remaining case write the sorted side lengths as $s\le r\le v$ with labels $0,i,j$ where $i\le j$. Write $t,u,w$ for the cosines opposite $v,r,s$, respectively. Then $t\le u\le w$ and $t\le 1/2$. After division by $d h(s)h(r)h(v)/B^2$, the cyclic sum becomes
+\begin{equation}\label{eq:sum}
+ W_{0i}(t)R(v)+W_{0j}(u)R(r)+W_{ij}(w)R(s).
+\end{equation}
+For the face tests, keep the labels and the formula, fix one side at its shell's left endpoint, and let the two other sides independently traverse the closures of their shells. When several sides have the same label, only the first of them in sorted order needs to be fixed. For each rectangle require \eqref{eq:sum} to be nonpositive. When $i>0$, require the same inequality with the last summand omitted as well.
+
+\begin{theorem}\label{thm:faces}
+Under conditions 1--3 the $3k(k-1)+1$ rectangle tests just specified suffice for \eqref{eq:cyclic} for the kernel \eqref{eq:kernel}.
+\end{theorem}
+\begin{proof}
+Scale all sides by a common factor $\lambda$ between $\lambda_0=\max(1/s,b_i/r,b_j/v)$ and $1$. The labels can be kept throughout this segment, and at $\lambda_0$ a tested boundary is reached. Within a repeated label its shortest side reaches the endpoint first. Simultaneous equalities cause no difficulty because every tested rectangle is closed. The cosines are constant under scaling.
+
+Write $A=W_{0i}(t)\le0$, $C=W_{0j}(u)$ and $T=W_{ij}(w)$. If $i=0$ and $T\le0$, then $C\le0$ by condition 2 and $u\le w$. Otherwise take $T_+=\max(T,0)$. When $i>0$ the extra test ensures that the face inequality still holds after replacing $T$ by $T_+$. When $i=0$ in the remaining case $T_+=T$. After division by $R(\lambda v)$ the enlarged expression is
+\[
+ A+\frac{R(\lambda r)}{R(\lambda v)}
+ \left(C+T_+\frac{R(\lambda s)}{R(\lambda r)}\right).
+\]
+For $p\le q$ the logarithmic derivative of $R(\lambda p)/R(\lambda q)$ is
+$(\eta(\lambda p)-\eta(\lambda q))/\lambda\le0$. Thus the first ratio times the positive part of the parenthesis is nonincreasing. Taking that positive part preserves the inequality at $\lambda_0$ because $A\le0$. We obtain the desired sign at $\lambda=1$.
+
+Label $000$ accounts for one test. For each $j>0$, labels $00j$ and $0jj$ require respectively two and four tests. For $0<i<j$ there are six tests for $0ij$. Hence the count is
+$1+6(k-1)+6\binom{k-1}{2}=3k(k-1)+1$.
+\end{proof}
+
+\minorhead{Finding the matrices}
+For three shells, the six sequences in \code{data} are in the order $00,01,11,02,12,22$, each indexed from harmonic degree zero. One search jointly changes the entries, adding the necessary cuts $v^\top M_m v\ge0$ from failed eigenvector tests. Another splits an outer interval while keeping a known principal block $T_mT_m^\top$. The extension
+\[
+ \begin{pmatrix}T_mT_m^\top&T_m z\\ z^\top T_m^\top&c\end{pmatrix}
+ \quad\text{with}\quad c\ge z^\top z
+\]
+is a Gram matrix by adding an orthogonal coordinate to the new feature. This allows a search over the last row and column, with tangent inequalities $c\ge2u^\top z-u^\top u$. A positive rescaling of that row and column preserves semidefiniteness. Any such change requires rechecking the angular signs and the pair inequality. The proof uses exact rational coefficients after the search. It does not depend on the numerical optimizer, its convergence or any claim of optimality.
+
+
+\arthead{The additional component in dimension 51}\label{sec:matrix}
+Here we use two three-shell components and a third kernel with matrices $A_m$ taken from Kravatskiy~\cite{K} in the normalization of~\cite{Old}. Its origin row is taken from the latter source as well. The reconstruction script produces \code{proof/angular.json}. The seed and shrink factor are in \code{proof/radial.json}. A block $[q_m,u,v,w,i,j,k]$ denotes the symmetric matrix with upper triangle $[u,v,w,i,j,k]/q_m$ in row order. If \code{seed} is $[b,e_1,e_2,e_3]$, put
+\[
+ z_*=\frac{\texttt{shrink}}{b\cdot\texttt{q}}\,(e_1,e_2,e_3)^\top,\quad
+ S=z_*^\top A_0^{-1}z_*,\qquad A(t)=\sum_{m=0}^{29}A_m G_m(t).
+\]
+All principal minors of every $A_m$ are nonnegative, $\det A_0>0$, and $S>0$, by rational computation. For a squared length $l=r^2$, put
+\[
+ \beta(l)=\max(0,1-13(l-1)/6),\qquad
+ p(l)=(\beta(l)^6,\beta(l)^{10},\beta(l)^{14})^\top.
+\]
+The kernel with parameters $a,d>0$ is
+\begin{equation}\label{eq:matrix}
+ K_*(0,0)=a^2/d,\qquad
+ K_*(0,x)=a z_*^\top p(l)/S,\qquad
+ K_*(x,y)=d\,p(l)^\top A(t)p(l')/S .
+\end{equation}
+The Schur complement of the positive definite block $d A_0/S$ in the constant harmonic equals $a^2/d-(a z_*/S)^\top(d A_0/S)^{-1}(a z_*/S)=0$. Higher harmonics vanish at the origin and give positive semidefinite kernels, proving the assertion for $K_*$.
+
+\minorhead{Cyclic sum}
+Let $F(t,U,V)=(1,U,U^2)A(t)(1,V,V^2)^\top$. When the longest side has squared length at least $19/13$, only the opposite term can remain. For $t\in[-1,1/2]$ expand $F$ in the tensor product of the two quadratic Bernstein bases on $[0,1]$. Its coefficients, for $0\le i,j\le2$, are
+\[
+ \sum_{\alpha\le i,\,\gamma\le j}
+ \frac{\binom i\alpha\binom j\gamma}{\binom2\alpha\binom2\gamma}
+ A(t)_{\alpha\gamma},
+\]
+where indices start at zero. The univariate sign checks below prove these all negative. Nonnegativity of the Bernstein bases gives the claim.
+
+For shorter sides write the three squared lengths in increasing order as
+$l_1,l_2,l_3$. Parametrize $\beta(l_1),\beta(l_2),\beta(l_3)$ by $x,xy,xyz$. Set $U=x^4,V=(xy)^4,W=(xyz)^4$. Let $t,u,w$ be the cosines opposite $l_3,l_2,l_1$ computed by the cosine law, e.g.,
+$t=(l_1+l_2-l_3)/(2\sqrt{l_1l_2})$.
+After factoring out $d x^6(xy)^6/S$ the cyclic sum has remaining factor
+\begin{equation}\label{eq:cube}
+ \Phi=F(t,U,V)+z^6F(u,U,W)+(yz)^6F(w,V,W).
+\end{equation}
+Here $l_1=1+\tfrac6{13}(1-x)$ and likewise for $xy,xyz$. All needed triples occur in $[0,1]^3$. At zero parameters the expression extends without any division by zero.
+
+\begin{lemma}\label{lem:cube}
+Throughout the closed unit cube,
+$2^{168}\Phi\le-5591536013111926018784338161$.
+\end{lemma}
+\begin{proof}
+We reran the integer enclosure of~\cite{Old}, included as \code{cube.py}. On each subbox rescale to $[-1,1]^3$ and keep constant, linear and quadratic terms with a uniform absolute error in units of $2^{-104}$. For two factors with constants $c_i$, linear coefficient norms $p_i$ (sum of absolute values), quadratic coefficient norms plus errors $q_i$, and errors $\epsilon_i$, the discarded product is bounded by
+\[
+ |c_1|\epsilon_2+|c_2|\epsilon_1+p_1 q_2+q_1(p_2+q_2).
+\]
+Indeed the omitted terms either involve an error times a constant, or involve a linear or higher term times a quadratic or error. Round the bound up and allow one unit for each of ten retained coefficients.
+
+For composition take the second Taylor polynomial at the stored constant and add $M_3(p_i+q_i)^3$ with $M_3\ge\sup |f'''|/6$ on the connecting segments. For inverse square roots, arguments and expansion centers are at least one, so $5/16$ suffices. Integer square roots enclose the coefficients. Scale angular polynomials up by $2^{64}$, translate to the nearest multiple of $1/32$ to the cosine center, and use $\sum_{j\ge3}\binom j3|c_j|D^{j-3}$ with translated coefficients $c_j$ and a distance bound $D$. The code rounds coefficient intervals outwards and propagates them for the value and the first two Taylor coefficients by Horner evaluation. Translations of the two profile variables are exact polynomial identities.
+
+Bound pure squares by the positive parts of their coefficients. The remaining multi-affine polynomial attains its maximum at a vertex. Add the error and bisect a longest side until the width is at most $1/4$ and the bound is negative. The computation visits 9,715 nodes, with 4,858 leaves and maximum depth 29. The largest leaf upper endpoint, undoing both scales, gives the stated integer bound.
+\end{proof}
+
+An alternative check in \code{recheck/tight.py} uses 190-bit Arb intervals for $\Phi$ and its three partial derivatives. Coordinates with derivative of fixed sign can be moved to the maximizing endpoint. For each remaining coordinate take the midpoint and add the absolute partial derivative bound times the half-width. This bounds the entire box by the mean value theorem. If needed, bisect at a dyadic midpoint. Among 102,622 leaves, 5,264 pass directly and 97,358 use derivative bounds. This calculation establishes strict negativity independently of the numerical margin in Lemma~\ref{lem:cube}.
+
+\minorhead{The common distance partition}
+The two shell components in dimension 51 have the same first cut $1.12399$ and endpoint $1.14251543$. Their second cuts are $1.13482$ and $1.13425$. They give four intervals after merging cuts, followed by an interval on which only \eqref{eq:matrix} remains active. The common Fourier scale is $s_0=3222888483337011/70368744177664$. The Laguerre coefficients have degree 155 and come from \code{witness/d51.json}. The earlier proof in~\cite{Old} uses a different radial function and proves a different endpoint.
+
+
+\arthead{The finite sign computations}\label{sec:check}
+In the 79 ordinary cases there is one component \eqref{eq:kernel} with $k=3$. Section~\ref{sec:matrix} specifies the exception. Each JSON input records the dimension, $s_0$, the vector $(z_0,\ldots,z_m)$, and the data for each component. The entries of \code{profile} are the coefficients of $g$ in ascending harmonic order. The array \code{edges} records lengths, including 1 and $L$. The fields \code{linear} and \code{diagonal} are $a$ and $d$. All rational data are read exactly. The Laguerre degrees range from 131 to 157. The shell matrices have harmonic indices up to 23 through 38 depending on the witness.
+
+\minorhead{One-variable tests}
+For each $M_m$ the first verifier checks all principal minors. For the logarithmic slope it checks strict positivity on $[1,L]$ of
+\[
+ N,\quad D,\quad U=r(N'D-ND'),\quad U'Q-UQ',\qquad Q=ND.
+\]
+Indeed $\eta=U/Q$. It checks the signs and derivatives in conditions 2 and 3 directly. To check $p>0$ on $[\alpha,\beta]$, form
+\[
+ (1+y)^m p\left(\frac{\alpha+\beta y}{1+y}\right),\qquad m=\deg p,
+\]
+and clear positive denominators. On a half-line use $p(\alpha+256y)$. On the positive ray an integer coefficient vector with nonnegative entries and positive constant term suffices, with the upper endpoint of a finite interval checked separately. Otherwise replace $q$ by the two polynomials
+\[
+ q(1+2y),\qquad (2+y)^m q\big(y/(2+y)\big).
+\]
+They cover the two parts of the ray split at one. The declared degree is retained in reversals, and endpoints are included. An inconclusive computation cannot produce acceptance.
+
+\minorhead{Two-variable tests}
+Write $m=\max\deg W_{ij}$. For sides $x,y,z$ multiply the negative of the tested expression by $(2xyz)^m D(x)D(y)D(z)>0$. A summand opposite $z$ then contributes
+\[
+ -z^m N(z)D(x)D(y)\sum_{\ell=0}^m c_\ell
+ (x^2+y^2-z^2)^\ell (2xy)^{m-\ell},
+ \qquad W_{ij}(t)=\sum_\ell c_\ell t^\ell.
+\]
+The $i,j$ here are the labels of $x,y$. One side is fixed. The first verifier performs this expansion in two variables, using a common integer scaling for the lengths and common denominators for the angular polynomials. Transform the two intervals as in the one-variable test, padding to a common degree. Nonnegative coefficients prove the required weak sign everywhere, including endpoints by continuity. Otherwise bisect in one variable as above and interchange the variables at the next step.
+
+\minorhead{The two rays and the pair inequality}
+The spectral test is $H>0$ on $[0,\infty)$. The exterior test is $-P>0$ on $[s_0 M,\infty)$, with $M=L^2$ in the ordinary cases and $19/13$ in dimension 51. Partition the remaining lengths at every cut of every component. On each interval add \eqref{eq:gain} and any contribution from \eqref{eq:matrix}, obtaining $V=A/B_*$ after clearing denominators, $B_*>0$. For the matrix component the contribution is
+\[
+ -\big(2a z_*^\top p(l)+d\,p(l)^\top A(1)p(l)\big)/S,\qquad l=r^2 .
+\]
+It is divisible by $\beta(l)^6$ on $1\le l\le19/13$ and the remaining polynomial is strictly positive on $0\le\beta\le1$, as checked by the verifier. On the intervals involving shells the program proves $A>0$. It then proves
+\begin{equation}\label{eq:tay}
+ T_{218}(s_0/2)\,T_{115}(s_0(r^2-1)/2)\,A
+     -P(s_0r^2)B_*>0,\qquad T_m(v)=\sum_{j=0}^m\frac{v^j}{j!}.
+\end{equation}
+The two arguments are nonnegative, so the product is a lower bound for $e^{s_0r^2/2}$. Thus $f(x)<V$, as needed in \eqref{eq:pair}. On the final matrix-only interval use $l$ directly in place of $r^2$ and allow $A=0$ at the cutoff. Both one-sided extensions are checked at every switch. In particular the exterior test covers a shell endpoint where the actual component vanishes.
+
+\minorhead{A separate computation}
+The second implementation in \code{recheck/} reconstructs the Gegenbauer polynomials by their explicit coefficient formula and the Laguerre pair by recurrence. An exact Schur elimination checks the Gram blocks, requiring a zero row for any zero diagonal pivot. It tests univariate signs by isolating all complex roots, counting multiplicities and excluding every disk that might contain a real root in the interval, together with a sign evaluation. For the pair intervals it also uses subdivision and a local power basis on $[-1,1]$, demanding that the constant exceed the sum of absolute values of the other coefficients. In \eqref{eq:tay} it substitutes a certified lower dyadic approximation to $e^{s_0/2}$ with denominator $2^{280}$ and a degree-87 Taylor sum in the variable part.
+
+To check a rectangle independently, fix the side $c$ at a left endpoint and denote the others by $ci,cj$. The degree in either variable of the cleared polynomial is at most
+\[
+ q-1=\max(2m+\deg D,\ 3m+\deg N).
+\]
+Indeed the variable for a side adjacent to the angle has degree at most $2m$ before the $D$ factor, and for the opposite side the extra power of the length adds $m$ before the $N$ factor. Evaluate the cleared expression on the integer grid $\{1,\ldots,q\}^2$. No geometric restrictions or division by $D$ apply at these interpolation nodes. For the interval $[\alpha,\beta]$ and node $l$ use the polynomial
+\[
+ (-1)^{q-l}\binom{q-1}{l-1}
+ \prod_{\substack{1\le j\le q\\j\ne l}}
+  \big((\alpha-j)+(\beta-j)y\big).
+\]
+Lagrange interpolation in each variable gives precisely the transformed polynomial up to positive factors $(q-1)!$ and common denominators. Subdivide by the Bernstein midpoint formula until the coefficients are nonnegative. The largest grid side is 148. In dimension 51 this verification is supplemented by the separate interval proof of \eqref{eq:cube}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cases & Shell components & Gram blocks & Rectangles & Pair intervals\\\midrule
+\tableinput counts.tex 
+\bottomrule\end{tabular}
+\end{center}
+The Gram block count here excludes the 30 additional matrices in dimension 51. Both implementations used 2,216 terminal rectangles with depth at most 9. They share CPython and FLINT. The programs provide a computational cross-check.
+
+\minorhead{A failed search example}
+One discarded dimension-97 candidate in \code{proof/rejected97.json} has
+$W_{01}(-6475963073/10^{10})>1605$. With adjacent lengths $1$ and $53747/50000$ at this angle, the opposite side exceeds the cutoff $21887759/20000000$. The sole surviving summand is positive. The script \code{scripts/adversarial.py} checks this counterexample in rational arithmetic. The accepted witness is a different file. This failure illustrates why the angular grid used for discovery cannot certify the result.
+
+\arthead{Strict comparisons and reproducibility}\label{sec:prices}
+For both sets of inputs write the rational factor in \eqref{eq:objective} as $T$. The new inputs use $K(0,0)=\sum a^2/d$, while the a18 comparison inputs specify the charge as $C$. Hence
+\[
+ T=\frac{\sum_j z_j+K(0,0)}{\sum_j(-1)^jz_j}.
+\]
+For even $n=2h$ the objective $T(s_0/8)^h/h!$ is rational. For $n=2h+1$, square the objective and use
+$\Gamma(h+3/2)=\sqrt\pi\,(2h+2)!/(4^{h+1}(h+1)!)$.
+The primary verifier encloses $\pi=16\arctan(1/5)-4\arctan(1/239)$ by 104 and 105 terms of the alternating series, with reversed endpoints for the subtraction. After clearing denominators, exact comparisons give
+\begin{align*}
+ E_n-1&<10^{65}\Bnd_n<E_n, &
+ L_n&<10^{65}J_n<L_n+1.
+\end{align*}
+All $E_n<L_n$ by integer comparison. The alternate route for the new values evaluates the gamma expression by 384-bit Arb enclosures. In particular the lower limit on the percentage reduction, truncated to twelve decimals, is
+\[
+ 10^{-12}\left\lfloor 10^{14}\frac{L_n-E_n}{L_n}\right\rfloor .
+\]
+Its minimum is $0.022109063155\%$ in dimension 51 and its maximum $0.757764347569\%$ in dimension 119. Between dimensions 97 and 103 the corresponding extremes are $0.203792949651\%$ and $0.307866407203\%$. These comparisons use unrounded objectives and do not require any optimality assertion about the reference. Together with the finite computations and Proposition~\ref{prop:analytic}, they prove Theorem~\ref{thm:main}.
+
+\minorhead{Reproduction}
+Use CPython 3.12 and \code{python-flint} 0.9.0 with assertions enabled. From the root of the \href{https://github.com/janahesse580-star/sphere-packing-49-128/tree/v1.0.0}{source release}, run
+\begin{quote}\ttfamily\small
+python -B scripts/integrity.py\\
+python -B scripts/fetch.py\\
+python -B verify.py -j 4\\
+python -B recheck/all.py -j 4\\
+python -B compare.py\\
+python -B scripts/adversarial.py
+\end{quote}
+After verifying the file manifest, the download script restores the a18 files and reconstructs the dimension-51 angular blocks from~\cite{K}, checking SHA-256 hashes. The next two commands accept dimension lists. The comparator checks the Git blobs and both objectives. Feasibility of the new witnesses is independent of the historical comparison.
+
+\arthead{A formal proof in dimension 72}\label{sec:formal}
+We also prove the following special case directly in Lean 4.37.0. The numerical scale agrees with the long integer column in \code{bounds.csv}.
+
+\begin{theorem}\label{thm:lean}
+For every $X\subseteq\RR^{72}$ and every $\rho>0$ such that distinct points of $X$ are separated by at least $2\rho$,
+\[
+ \overline\delta(X,\rho) \le \Delta_{72} <
+ \frac{5817463544608706384928236728506130233976182310790079942}{10^{65}}.
+\]
+The rational endpoint is strictly below $(1-276470434310/10^{14})J_{72}$.
+\end{theorem}
+
+\noindent The two density statements in \code{Sharp72.lean} are \code{density_72_exact} and \code{packing_72_exact} in the namespace \code{Shells.Example72}. The latter gives the upper limit directly for the union of closed balls. The suffix refers to the exact rational endpoint. The proof has no certificate hypothesis.
+
+\minorhead{Analytic input}
+The proof uses the Fourier development of~\cite{Lee}. An integer Euler expansion produces a Gaussian times a polynomial and its transform. The construction checks the signs on both half-lines and the three closed contact intervals. On the contact intervals it suffices in this dimension to replace the two Taylor factors of \eqref{eq:tay} by the single sum $T_{90}(s_0r^2/2)$. This gives a polynomial of degree at most 336 in $r$. The code checks polynomial identities, squares and nonnegative homogeneous remainders. At the exact cuts it uses the actual shell to evaluate the kernel.
+
+The three cut lengths are $3436/3125$, $22183/20000$ and $55732497/50000000$. There are 29 harmonic blocks. Each is decomposed into a sum of positive multiples of rank-one forms using its leading principal minors. A recurrence for harmonic feature vectors gives the corresponding Gram kernels. Integer identities verify the combined angular polynomials for all ordered shell pairs, the origin charge and the diagonal terms. The logarithmic slope argument reduces the remaining cyclic sign to 19 tests on 12 faces. One test uses five panels, a second uses two, and each of the other 17 uses one.
+
+\minorhead{An integer certificate for the rectangles}
+Use projective coordinates $u,v\ge0$ on a panel. Write a side as $a=X_a/(T U_a)$ with a common positive integer $T$. For instance $X_a=l+r u$ and $U_a=1+u$ describe the interval from $l/T$ to $r/T$ up to the right endpoint. A fixed side has $U_a=1$. Put $K=T U_aU_bU_c$. The angular factor opposite $c$ is homogenized to degree 28 in
+\[
+ ((Ka)^2+(Kb)^2-(Kc)^2,\ 2(Ka)(Kb)).
+\]
+Use the common denominator of the angular polynomials. The other factors of this summand are
+\[
+ X_c^{28} N^{\rm h}(X_c,T U_c)\,\mathcal D_a\mathcal D_b,
+ \qquad \mathcal D_i=(T U_i)^4 D^{\rm h}(X_i,T U_i),
+\]
+where the two adjacent sides contribute once each, even when their values agree. The homogenizations of $N,D$ have degrees 23 and 47. Thus every summand has the same strictly positive multiplier relative to the original term. Its degree in each free variable is at most $2\cdot28+51=107$. Take the negative of the sum, omitting the prescribed term in the two-term tests.
+
+To certify nonnegativity on the quadrant, write the resulting integer expression as $P-Q$ with $P,Q\in\NN[u,v]$. This decomposition is needed only inside the mathematical verification. For $A=2^{s+1}$ and $B=A^{108}$ compute
+\[
+ z=P(A,B)-Q(A,B),\qquad m=(P+Q)(1,1),\qquad M=(P+Q)(A,1).
+\]
+Check $z\ge0$, $m<A/2$, $M<B/2$ and that the top bit of each base-$A$ digit of $z$ vanishes. A separate capacity test checks that the bit mask covers the full integer.
+
+For the lowest row write $p=P(A,0)$ and $q=Q(A,0)$. Since $p,q<B/2$ and $z\bmod B<B/2$, the congruence $p\equiv q+(z\bmod B)\pmod B$ is an equality. After removing that row, the next difference is $\lfloor z/B\rfloor$ and inherits the same digit condition. Apply the same reasoning within each row with base $A$ and bound $m$. This proves that every coefficient difference is nonnegative. The proof in \code{GridOrder.lean} uses the same induction twice. Continuity within each individual shell formula supplies the omitted endpoints. The gluing proof checks that all panels cover their declared closed rectangles.
+
+\minorhead{Extent of verification}
+For all 80 dimensions the Lean files also verify the Euler data, the two half-line conditions and the strict numerical comparisons at scale $10^{65}$. For odd dimensions the last step uses rational enclosures of $\pi$ of width $10^{-70}$ from iterated half-angle inequalities. For the historical ratio only the sums $\sum_{j\ {\rm even}}z_j$, $\sum_{j\ {\rm odd}}z_j$ and the charge are needed. We put these three numbers over a common denominator. The file \code{formal/crosswalk.py} checks the connection between the rational data and the formal inputs. The identity of the public repository and its date are provenance facts.
+
+For dimensions other than 72 the concrete kernel and contact checks in this manuscript rely on the exact computations of Sections~\ref{sec:matrix} and~\ref{sec:check}. The earlier formal result for dimension 51~\cite{Old} concerns a different bound. The final dimension-72 declarations report only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. See \code{formal/rebuild.py} for a source build with pinned dependencies.
+
+\minorhead{Acknowledgments and computation}
+janahesse580 directed the project and authorized this release. OpenAI Codex contributed substantially to the search, derivations, numerical experiments, verification code, formal proofs and manuscript. These computations have not undergone external peer review. No endorsement by the cited researchers is implied.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{CE}
+H.~Cohn and N.~Elkies, \emph{New upper bounds on sphere packings I},
+Ann. of Math. (2) \textbf{157} (2003), 689--714.
+\href{https://doi.org/10.4007/annals.2003.157.689}{doi:10.4007/annals.2003.157.689}.
+\bibitem{CDS}
+H.~Cohn, D.~de Laat and A.~Salmon, \emph{Three-point bounds for sphere
+packing}, \href{https://arxiv.org/abs/2206.15373}{arXiv:2206.15373}, 2022.
+\bibitem{K}
+A.~Kravatskiy, \emph{Certified joint 51D power-six upper bound},
+\href{https://github.com/alexlegeartis/SpherePackings/tree/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117}{SpherePackings, revision \code{1b95e843}}, 2026.
+\bibitem{K2}
+A.~Kravatskiy, \emph{Two-shell upper bounds},
+\href{https://github.com/alexlegeartis/SpherePackings/blob/f9bbca3fdd4734ee73628494690a8cec1e111622/research/two_shells_20261225/BOUNDS.md}{25 December table}
+and \href{https://github.com/alexlegeartis/SpherePackings/blob/f9bbca3fdd4734ee73628494690a8cec1e111622/NUMERICAL_BENCHMARKS49_96.md\#L71}{51-dimensional entry},
+revision \code{f9bbca3f}, 2026.
+\bibitem{Lee}
+S.~Lee, \emph{CohnElkies}, Lean formalization,
+\href{https://github.com/seewoo5/cohn-elkies-refactor/tree/faf12d21dd315d8998aec11601fe005bb6f0769c}{revision \code{faf12d21}}, 2026.
+\bibitem{S}
+I.~J.~Schoenberg, \emph{Positive definite functions on spheres},
+Duke Math. J. \textbf{9} (1942), 96--108.
+\href{https://doi.org/10.1215/S0012-7094-42-00908-6}{doi:10.1215/S0012-7094-42-00908-6}.
+\bibitem{U}
+JUrban, \emph{sp2}, \href{https://github.com/JUrban/sp2/tree/fcd7f658e7b1b15bf1811608e59fe8775300dc1a/sprint/a18}{batch a18}
+and \href{https://github.com/JUrban/sp2/blob/fcd7f658e7b1b15bf1811608e59fe8775300dc1a/sprint/results.csv}{consolidated table},
+revision \code{fcd7f658}, 26 December 2026.
+\bibitem{R}
+ramuza0113-sketch, \href{https://github.com/ramuza0113-sketch/sphere-packing-3pt-lean4/tree/e06b31f7faaa505a462cd2e7be38a2f3ebfdb0b8}{\emph{sphere-packing-3pt-lean4}}, revision \code{e06b31f7}, 2026.
+\bibitem{Old}
+janahesse580, \emph{A certified three-point upper bound for sphere packing in dimension 51},
+\href{https://github.com/janahesse580-star/sphere-packing-51d/releases/tag/v1.0.0}{release v1.0.0}, 2026.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\arthead{Bounds by dimension}\label{tab:bounds}
+\noindent The first numeric column gives the upward-rounded a18 value at the revision in~\cite{U}. The next column is a strict upper bound for $\Delta_n$ rounded towards $+\infty$. The last column is a lower bound on the percentage decrease between the unrounded objectives. The file \code{witness/d}\emph{n}\code{.json} contains the witness for row $n$.
+\par\medskip
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}\toprule
+$n$ & Reference upper bound & New upper bound & Decrease (\%)\\
+\midrule
+\tableinput table-a.tex 
+\bottomrule\end{tabular}\end{center}
+\clearpage
+\noindent{\Large\bfseries\color{ink}Bounds by dimension, continued}
+\par\medskip
+\noindent Dimensions 89 through 128 use the same comparison and rounding conventions as the preceding page. The last column has twelve digits after the decimal point. Exact endpoint integers and input hashes appear in \code{bounds.csv}.
+\par\medskip
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}\toprule
+$n$ & Reference upper bound & New upper bound & Decrease (\%)\\
+\midrule
+\tableinput table-b.tex 
+\bottomrule\end{tabular}\end{center}
+\end{document}

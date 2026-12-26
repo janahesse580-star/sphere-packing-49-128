@@ -1,0 +1,209 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr,xeCJK}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\definecolor{ink}{HTML}{142F47}
+\definecolor{teal}{HTML}{006663}
+\definecolor{grey}{HTML}{4B6274}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={49 至 128 维一般等球堆积上界的三壳证书},pdfauthor={janahesse580}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{ink}\small\sffamily 49 至 128 维等球堆积\quad / \quad 三壳证书}
+\rhead{\color{grey}\small\sffamily janahesse580}
+\lfoot{\color{grey}\footnotesize\sffamily 预印本 \href{https://github.com/janahesse580-star/sphere-packing-49-128/releases/tag/v1.0.0}{v1.0.0}\quad 2026 年 12 月 26 日\quad \href{https://doi.org/10.5281/zenodo.25654836}{doi:10.5281/zenodo.25654836}}
+\rfoot{\color{teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.32}
+\raggedbottom
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[1]{#2}{chapter.\thepage}{\color{teal}\sffamily\bfseries\small #1\par}\vspace{2pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\parttitle}[1]{\par\vspace{4pt}{\color{teal}\sffamily\bfseries #1\par}\nopagebreak}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\prior}{https://github.com/alexlegeartis/SpherePackings}
+
+\makeatletter
+\let\tableinput\@@input
+\makeatother
+\begin{document}
+\topic{01\quad 研究结论}{连续 80 个维度的一般堆积上界}
+归一化采用等球占空间的体积分数。对任意正半径、任意两两球心距离不小于直径的点集，取半径趋于无穷的观察球中覆盖比例的上极限，再对所有堆积取上确界，记为 $\Delta_n$。本次给出 $n=49,\ldots,128$ 全部 80 个维度的严格上界，72 维另完成 Lean 4 端到端证明。它们逐项小于固定版本  \href{https://github.com/JUrban/sp2/tree/fcd7f658e7b1b15bf1811608e59fe8775300dc1a/sprint/a18}{JUrban/sp2 的 a18 系数表} 所产生的上界。
+
+\parttitle{重点维度}
+表中两列上界均按向上舍入展示。降幅比较两份证书各自的未舍入目标，保守下截到百分数的六位小数。其余各维详见英文稿附录和 \code{bounds.csv}。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}rrrr@{}}\toprule
+维数 & 公开参照上界 & 本次严格上界 & 降幅至少（\%）\\\midrule
+\tableinput focus.tex
+\bottomrule\end{tabular}
+\end{center}
+\parttitle{此次达到了什么}
+在上述固定参照下，80 项均为一般密度上界的严格改进，满足目标 B 的数值与适用范围要求。改进最小的是 51 维，仍超过 $0.022109\%$。改进最大的是 119 维，超过 $0.757764\%$。最初重点关注的 97 至 103 维全部超过 $0.203792\%$。
+
+这些上界没有确定任何维度的最优值。逐项比较限于指定版本的未舍入目标，不主张全球首发。本文是未经同行评议的预印本。
+
+\topic{02\quad 方法与来源}{把邻居按距离分成三层}
+\parttitle{从已有方法出发}
+Cohn 与 Elkies 的 Fourier 方法利用正频谱控制平均邻居数。Cohn、de Laat 与 Salmon 允许一个三点核，只要求每个三角形的三个顶点贡献之和非正。Kravatskiy 的双壳工作说明，近邻距离不同，可以采用不同的角函数。JUrban 的 a18 构造也使用可调振幅。上述思路以及矩阵值正定核、核的直和均有先例。
+
+本次把相邻两点的距离除以最小球心距，记作 $r$。选
+$1=b_0<b_1<b_2<b_3=L<\sqrt2$。距离落在 $[b_i,b_{i+1})$ 时使用壳号 $i$，到达 $L$ 或更远处的对应特征为零。每个球谐次数 $m$ 配一个有理对称半正定矩阵 $M_m$。记 $G_m(1)=1$ 为球谐核的归一化，则
+\[
+ W_{ij}(t)=\sum_m (M_m)_{ij}G_m(t),\quad B=W_{00}(1),\quad (M_0)_{00}=1 .
+\]
+矩阵的六个独立系数序列允许三种同层、三种跨层作用。对长度为 $r,v$、壳号为 $i,j$、夹角余弦为 $t$ 的非零向量，设
+\[
+ K(x,y)=\frac{d\,h(r)h(v)}{B^2}W_{ij}(t),\quad
+ K(0,x)=-\frac{a\,h(r)}{B}(M_0)_{0i},\quad K(0,0)=a^2/d .
+\]
+这里 $a,d>0$。把 $M_m$ 的 Gram 向量与相应球谐单位特征作张量积，按 $\sqrt d\, h/B$ 缩放，零点只用常数项中第 0 层向量的 $-a/\sqrt d$ 倍。所得内积恰好是 $K$，故核正半定。参数化 $a=Ct,d=Ct^2$ 时，原点代价等于 $C$。
+
+\parttitle{为什么选择这种距离权重}
+先看边长 $1,1,r$。其两个底角余弦为 $r/2$，顶角余弦为 $1-r^2/2$。从辅助角多项式 $g$ 减去 $g(1/2)$，让这种等腰三角形的加权循环和恰等于零，就会得到
+\[
+ N(r)=\frac{2(g(r/2)-g(1/2))}{r-1},\qquad
+ D(r)=\frac{g(1/2)-g(1-r^2/2)}{r-1},\qquad h=D/N.
+\]
+分子可约去 $r-1$，在 $1$ 处有 $N(1)=D(1)=g'(1/2)>0$。搜索时保留这个权重，实际使用的六个 $W_{ij}$ 则分别调整。最后仍须验证所有三角形。
+
+\topic{03\quad 几何证明}{从连续三边缩到 19 个二元不等式}
+令 $R=N/D$。程序证明 $N,D>0$，并证明对数斜率 $\eta(r)=rR'(r)/R(r)$ 递增。于是对 $p\le q$，在两长度都处于支撑区间内时，
+\[
+ \frac{d}{d\lambda}\log\frac{R(\lambda p)}{R(\lambda q)}
+ =\frac{\eta(\lambda p)-\eta(\lambda q)}{\lambda}\le0 .
+\]
+
+\parttitle{先排除两类三角形}
+若最长边到达或越过截断点，只有它所对角的项可能非零，该角余弦不超过 $1/2$。各 $W_{ij}$ 在 $[-1,1/2]$ 上非正，故这一类成立。若三边均在支撑内且壳号全为正，壳号 $i,j$ 两邻边所夹角的余弦至多为
+\[
+ \tau_{ij}=\frac{b_{i+1}^2+b_{j+1}^2-b_1^2}{2b_{i+1}b_{j+1}}.
+\]
+这是余弦定理和 $L^2<2$ 的直接结果。程序验证 $W_{ij}\le0$ 直至这一上端。
+
+\parttitle{其余三角形只需核验若干边界}
+设 $s\le r\le v$ 的壳号为 $0,i,j$，依次记 $v,r,s$ 所对角的余弦为 $t,u,w$。提出共同正因子后，要证
+\[
+ W_{0i}(t)R(v)+W_{0j}(u)R(r)+W_{ij}(w)R(s)\le0.
+\]
+首项角系数非正。若 $i=0$ 且末项系数非正，利用 $u\le w$ 和 $W_{0j}$ 在 $1/2$ 以上至可达上端的单调性，中项也非正。若 $i>0$，在边界上同时验证去掉末项的版本，因而可把末项系数换成其正部 $T$。同形缩放后除以 $R(\lambda v)$，后两项成为
+\[
+ \frac{R(\lambda r)}{R(\lambda v)}
+ \left[W_{0j}(u)+T\frac{R(\lambda s)}{R(\lambda r)}\right].
+\]
+方括号取正部后乘积随尺度非增。因此只需检查 $\lambda=\max(1/s,b_i/r,b_j/v)$，这时至少有一边到达所在层左端。固定这一边，其余两边独立取遍对应的闭区间。
+
+一般 $k$ 层需要 $1+6(k-1)+6\binom{k-1}{2}=3k(k-1)+1$ 个二元检查。三层共 19 个。所有闭端点和分层切换的两侧均有覆盖。
+
+\topic{04\quad 从局部不等式到全体堆积}{密度上界如何成立}
+设最小球心距为 $r_0=\sqrt{s_0/(2\pi)}$。取 $s=2\pi\|x\|^2$ 与 $f(x)=e^{-s/2}P(s)$。令
+$\ell_j$ 为参数 $n/2-1$、在零点归一化的 Laguerre 多项式，则
+\[
+ P=\sum_j z_j\ell_j,\qquad H=\sum_j(-1)^j z_j\ell_j .
+\]
+在 Fourier 相位 $-2\pi i x\cdot y$ 下，Laguerre 生成函数中的参数变号，故变换后只需把 $P$ 换成 $H$。频域半轴验证 $H>0$。对所有非零邻居则要求
+\[
+ f(x)+2K(0,x)+K(x,x)\le0.
+\]
+在每个距离分段内，先核验收益 $-2K(0,x)-K(x,x)$ 非负，再用有理多项式从下方包住指数并清除正分母。在所有核都截断之后单独验证 $P<0$ 的无穷射线。
+
+\parttitle{为何 51 维使用三个核}
+其余 79 维各用一个三壳核。51 维在两套三壳核上叠加一个具有 30 个球谐矩阵的核。两套三壳核的第一分界均为 $1.12399$，第二分界分别为 $1.13482$ 和 $1.13425$，共同截断为 $1.14251543$。取 $\beta=\max(0,1-13(r^2-1)/6)$，第三个核使用 $\beta^6,\beta^{10},\beta^{14}$ 三个特征，直到 $r^2=19/13$ 才消失。
+
+第三个核的矩阵来自 Kravatskiy，原点行沿用本项目公开首版。新证书重新组合三个核，并使用新的 155 次径向多项式。三个核分别证明正半定和三角形循环条件，点对不等式只对总和核验。合并分界后需检查四段和仅余矩阵核的一段。矩阵核的角函数另在三维单位立方体上重做整数余项估计与区间导数验证。
+
+\parttitle{从周期堆积到任意点集}
+对周期点集逐根求和，Poisson 求和给出下界。每根再加位移对的核和，半正定性保证其非负。单邻居按点对式处理，三个互异点按整体平移的轨道归组，每个无序三元组贡献两倍循环和。于是
+\[
+ \Delta_n\le \mathcal B_n=
+ \frac{(s_0/8)^{n/2}}{\Gamma(1+n/2)}
+ \frac{P(0)+\sum a^2/d}{H(0)} .
+\]
+对任意堆积，将边长 $b$ 的每个半开立方体里的球心按周期 $b+r_0$ 重复。单格计数因此受相同的周期上界控制。对与观察球相交的堆积球按所在格求和，先令观察半径趋于无穷，再令 $b$ 趋于无穷，即得同一个界。无需假设密度极限存在。
+
+\topic{05\quad 证据与限制}{两套独立程序怎样交叉核验}
+两套程序从相同的有理输入出发，独立重建公式。它们使用不同的代数路线，共用 Python、FLINT 与部分数据来源。计算复核不能代替外部同行审稿。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}\toprule
+对象 & 主验证器 & 第二套复算\\\midrule
+球谐矩阵 & 全部主子式 & 含零主元判别的 Schur 消元\\
+二元不等式 & 齐次展开和正半轴变换 & 整数插值与 Bernstein 细分\\
+径向与频域 & 整数系数和有理区间细分 & 全部复根包围和局部幂基估计\\
+51 维矩阵角项 & 带精确余项的二阶展开 & 区间导数和均值定理\\
+体积端点 & 有理数与 Machin 公式 & 384 位 Arb 球算术\\
+\bottomrule\end{tabular}
+\end{center}
+
+共有 81 个三壳分量、2,597 个三阶球谐矩阵、1,539 个二元面、242 段有限距离区间。两套二元检查分别使用 2,216 个叶矩形。51 维还需额外检查 30 个矩阵及立方体，其中整数程序用了 4,858 个叶盒，区间程序用了 102,622 个叶盒。
+
+\parttitle{一个会误导数值搜索的反例}
+已淘汰的 97 维候选在 $t=-6475963073/10^{10}$ 处满足 $W_{01}(t)>1605$。邻边取 $1$ 和 $53747/50000$，对边即超出截断，唯一剩下的项严格为正。两套验证器都能拒绝它。这份失败输入单列为 \code{proof/rejected97.json}。最终入选文件是 \code{witness/d97.json}，通过了全域核验。
+
+\parttitle{如何读端点}
+记公开证书目标为 $J_n$。表中 \code{upper_e65} 和 \code{public_lower_e65} 分别为整数 $E_n,L_n$。逐行验证了
+\[
+ \Delta_n\le\mathcal B_n<E_n\,10^{-65}<L_n\,10^{-65}<J_n.
+\]
+$L_n$ 是旧上界表达式的下端。由此可保守计算降幅，先取整
+$\lfloor10^{14}(L_n-E_n)/L_n\rfloor$，再除以 $10^{12}$ 得百分数。直接相减展示数字可能损失精度。
+
+\parttitle{形式化状态}
+Lean 4 已证明 80 组新旧目标的严格数值比较，并核验每一维的傅里叶非负性和远端非正性。72 维另有从矩阵、点对与全部三角形条件到任意堆积的完整证明。其余 79 维的具体几何核及点对部分仍使用前述精确程序。
+
+\topic{06\quad 机器核验}{72 维的完整证明}
+\parttitle{最终命题}
+对任意正半径 $\rho$、任意球心集合 $A\subseteq\R^{72}$，只要不同球心的距离至少为 $2\rho$，其堆积上密度满足
+\[
+ \overline\delta(A,\rho)\le\Delta_{72}<
+ \frac{5817463544608706384928236728506130233976182310790079942}{10^{65}}.
+\]
+新上界小于固定公开目标的 $99.723529565690\%$。这给出超过 $0.276470434310\%$ 的严格降幅。定理不要求周期性、格结构、饱和性或密度极限存在。
+
+\parttitle{从原始系数到三角形条件}
+把径向多项式转入适合傅里叶变换的整数 Euler 展开，分别核验频域和截断外的两条半轴。支撑内分为三个闭区间，采用 90 次指数下界，把点对条件化为最高 336 次的一元多项式符号检验。区间端点按原有壳标签取值。
+
+球谐部分用 29 个三阶矩阵。先把它们逐一分解为秩一矩阵的正组合，再验证合成角函数、原点代价和三段点对收益都与原始输入一致。径向对数斜率和角函数符号将三角形问题缩至 12 个面上的 19 项不等式。其中一项分成五块，另一项分成两块，共 24 块。每个自由变量的次数不超过 107。
+
+\parttitle{怎样核对一个矩形的所有系数}
+把清分母并取反后的二元整数多项式写成 $P-Q$，其中 $P,Q$ 的系数均为非负整数。取 $a=2^{s+1}$、$b=a^{108}$，计算 $z=P(a,b)-Q(a,b)$，并核验
+\[
+ z\ge0,\qquad (P+Q)(1,1)<a/2,\qquad (P+Q)(a,1)<b/2.
+\]
+还需检查 $z$ 的每个 $a$ 进制数字最高位均为零，以及所检查的位数足以覆盖整个整数。据此，先按 $b$ 逐行取出，再按 $a$ 逐项取出，不会发生借位掩盖负系数。整数检验、实数非负性、闭端点连续延拓和矩形拼接全部在 Lean 内证明。
+
+\parttitle{如何辨认无条件定理}
+在 \code{formal/Sharp72.lean} 中，\code{density_72_exact} 作用于堆积常数，\code{packing_72_exact} 直接写出任意球心集合的体积上极限。文件名中的精确指有理上端点。两条定理仅列 \code{propext}、\code{Classical.choice}、\code{Quot.sound} 三项标准公理。
+
+\topic{07\quad 复现与公开对照}{如何独立复现和继续查新}
+\parttitle{最短复现路径}
+在解压目录使用 CPython 3.12 和 \code{python-flint} 0.9.0，启用断言。先运行下列命令。两条全量计算命令均可在脚本名后加维数，例如 \code{51 72 97}，以缩小复核范围。
+\begin{quote}\small\ttfamily
+python -B scripts/integrity.py\\
+python -B scripts/fetch.py\\
+python -B compare.py\\
+python -B verify.py -j 4\\
+python -B recheck/all.py -j 4\\
+python -B scripts/adversarial.py\\
+python -B formal/crosswalk.py
+\end{quote}
+前两步验证清单，按固定提交取回参照系数并重建 51 维角矩阵。随后重算新旧目标，用两个程序复算新证书，再测试失效输入并核对 Lean 数据。参照计算只验证目标数值。形式证明的编译命令见 \code{formal/README.md}，数学证明见英文论文。
+
+\parttitle{方法与数据来源}
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item Cohn、de Laat 与 Salmon，\href{https://arxiv.org/abs/2206.15373}{Three-point bounds for sphere packing}，循环条件。
+\item Kravatskiy，\href{\prior/blob/f9bbca3fdd4734ee73628494690a8cec1e111622/research/two_shells_20261225/PROOF.md}{双壳证明}和\href{\prior/tree/1b95e843f074417369fe054a00c3a4dc007db098/verifications/general51_jointp6_20261117}{51 维矩阵核}，为本轮工作的重要来源。
+\item JUrban，\href{https://github.com/JUrban/sp2/blob/fcd7f658e7b1b15bf1811608e59fe8775300dc1a/sprint/results.csv}{公开总表}及制表时的 a18 输入，固定提交 \code{fcd7f658}。
+\item \href{https://github.com/ramuza0113-sketch/sphere-packing-3pt-lean4}{多核循环证书}以及本项目的\href{https://github.com/janahesse580-star/sphere-packing-51d/releases/tag/v1.0.0}{51 维首版}。旧版的完整形式化结论只覆盖当时的数字。
+\end{itemize}
+
+\parttitle{发表前应再确认}
+比较采用一般堆积的体积密度。即使同一维度，中心密度、格堆积和渐近指数也不能直接用于这里的对照。新增的公开成果可能改变逐维排名。本版固定参照提交，便于独立核验。
+
+janahesse580 确定研究范围并授权发布。OpenAI Codex 深度参与检索、推导、计算、程序、形式证明及写作。原创文字与证书采用 CC BY 4.0，原创代码采用 Apache 2.0。
+\end{document}
