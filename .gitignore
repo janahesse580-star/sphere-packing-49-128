@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.lake/
+proof/angular.json
+price/d*.json
+*.aux
+*.log
+*.out
+*.fls
+*.synctex.gz
+*.olean*
+*.ilean
+*.trace

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite this preprint and its versioned proof archive."
+type: software
+title: "Three-shell upper bounds for sphere packing in dimensions 49 through 128"
+authors:
+  - name: "janahesse580"
+version: "1.0.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/janahesse580-star/sphere-packing-49-128"
+url: "https://doi.org/10.5281/zenodo.25654836"
+doi: "10.5281/zenodo.25654836"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - sphere packing
+  - upper bounds
+  - three-point bounds
+  - computer-assisted proofs
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "Three-shell upper bounds for sphere packing in dimensions 49 through 128"
+  authors:
+    - name: "janahesse580"
+  year: 2026
+  doi: "10.5281/zenodo.25654836"
+  url: "https://doi.org/10.5281/zenodo.25654836"
+  status: preprint

@@ -1,0 +1,33 @@
+Three-shell upper bounds for sphere packing in dimensions 49 through 128
+Version 1.0.0, 26 December 2026
+janahesse580
+https://doi.org/10.5281/zenodo.25654836
+
+Original software in this work, including the Python and Lean sources, is
+offered under the Apache License, Version 2.0. See LICENSE.
+
+The author's original articles, documentation, tables and certificate data
+are offered under the Creative Commons Attribution 4.0 International license.
+https://creativecommons.org/licenses/by/4.0/
+Credit janahesse580, cite the version DOI, link the license and indicate changes.
+These terms cover only rights the author holds. Third-party material remains
+subject to its own terms. External inputs obtained by scripts/fetch.py are
+separate works. See proof/PROVENANCE.md for sources, including the historical
+JUrban/sp2 data and Alexey Kravatskiy's dimension-51 matrix input.
+
+OpenAI Codex contributed to search, derivations, computation, verification
+programs, Lean formalization and writing under the direction of janahesse580.
+This preprint has not been peer reviewed.
+
+The unmodified upstream CohnElkies files are identified by formal/vendor.json.
+Their license and notice appear in formal/LICENSE-CohnElkies and
+formal/NOTICE-CohnElkies. The upstream notice is reproduced below.
+
+CohnElkies
+Copyright 2026 Seewoo Lee
+
+This project is a refactoring and extension of `SpherePacking.lean` from
+https://github.com/openai/ten-proofs (Copyright OpenAI, licensed under the
+Apache License, Version 2.0), which itself reuses material from the
+Sphere-Packing-Lean project, https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean
+(Apache License, Version 2.0).
